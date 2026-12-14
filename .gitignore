@@ -1,0 +1,6 @@
+node_modules/
+*.lunaaddon
+.DS_Store
+__engine/
+*.zip
+vendor/*.map

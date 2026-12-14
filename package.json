@@ -1,0 +1,14 @@
+{
+  "name": "origin-sample-lab",
+  "version": "0.11.0",
+  "private": true,
+  "scripts": {
+    "test": "node --test routing.test.cjs",
+    "test:hosted": "node hosted-check.cjs",
+    "test:lab": "node lab-check.cjs"
+  },
+  "devDependencies": {
+    "fflate": "^0.8.4",
+    "playwright-core": "^1.66.0"
+  }
+}
