@@ -1,6 +1,6 @@
 {
   "name": "origin-sample-lab",
-  "version": "0.11.0",
+  "version": "0.11.1",
   "private": true,
   "scripts": {
     "test": "node --test routing.test.cjs",

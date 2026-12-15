@@ -51,7 +51,7 @@ const { chromium } = require("playwright-core"),
       ),
     );
     await p.click("#jumpEQ");
-    assert.equal(await p.textContent("#operation"), "Qi EQ");
+    assert.equal(await p.textContent("#operation"), "LUNA Channel EQ");
     await p.screenshot({ path: "/tmp/engine-printed.png" });
     await p.click("#substeps button:nth-child(2)");
     assert.equal(
@@ -65,10 +65,10 @@ const { chromium } = require("playwright-core"),
     const { comparison, flat } = await p.evaluate(async () => {
       const s = kit[0],
         normal = s.print.data;
-      const original = qiSettings;
-      qiSettings = (s) => ({ ...original(s), gain: 0 });
+      const original = eqSettings;
+      eqSettings = (s) => ({ ...original(s), gain: 0 });
       const bypass = await printEQ(await rigPromise, s, s.stages[4].data);
-      qiSettings = original;
+      eqSettings = original;
       const flat = normal.reduce(
         (m, x, i) => Math.max(m, Math.abs(x - bypass.data[i])),
         0,
@@ -130,7 +130,7 @@ const { chromium } = require("playwright-core"),
       return sendToLuna(client, kit[0]);
     });
     console.log("Handoff using the web engine", handoff);
-    assert.equal(handoff, "Qi EQ");
+    assert.equal(handoff, "LUNA Channel EQ");
     assert.deepEqual(errors, []);
   } finally {
     await browser.close();

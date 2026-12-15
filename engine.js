@@ -48,7 +48,7 @@ async function webRig() {
     id: 0,
   };
 }
-function qiSettings(s) {
+function eqSettings(s) {
   const hz = Math.round(
     limit(
       {
@@ -89,7 +89,7 @@ function insertFor(s, a) {
   if (["pad", "bell", "brass", "riser"].includes(s.type))
     return pick(
       "qi_reverb",
-      "Qi Reverb",
+      "LUNA Channel Reverb",
       { mix: 14, decay: 620, predelay: 12 },
       "Give the sustained take a short space before shaping its tail.",
     );
@@ -146,7 +146,7 @@ function insertFor(s, a) {
 }
 async function printEQ(rig, s, data, fx = null) {
   const { session, track, client, control } = rig;
-  const { hz, gain, q } = qiSettings(s);
+  const { hz, gain, q } = eqSettings(s);
   const id = ++rig.id,
     name = "Origin-" + id + ".wav";
   if (rig.clip) {
@@ -235,7 +235,7 @@ async function printEQ(rig, s, data, fx = null) {
     q,
     ...(fx || {
       plugin: "uaudio_qi_eq",
-      op: "Qi EQ",
+      op: "LUNA Channel EQ",
       settings: { hz, gain, q },
       why: "Shape the cut with a bell on band 4.",
     }),
@@ -287,7 +287,7 @@ function preparePrint(s) {
         engineStatus("LUNA Engine · WASM", true);
       } catch (e) {
         console.warn("Using local processing", e);
-        engineStatus("Local DSP · Qi EQ unavailable");
+        engineStatus("Local DSP · LUNA Channel EQ unavailable");
       }
     })
     .finally(() => {
@@ -299,7 +299,7 @@ function preparePrint(s) {
   return (s.printPromise = renderQueue = job);
 }
 engineStatus(
-  engineAvailable ? "LUNA Engine  ·  Qi EQ on import" : "Origin  /  Local DSP",
+  engineAvailable ? "LUNA Engine  ·  LUNA Channel EQ on import" : "Origin  /  Local DSP",
 );
 if (engineAvailable && originChoice) {
   engineStatus("Loading LUNA Engine");
@@ -335,7 +335,7 @@ function showProcessor(s, k, info) {
   $("tool").textContent = eq
     ? eq.chain.map((x) => x.op).join(" → ")
     : engineAvailable && !s.printReady
-      ? "Loading Qi EQ"
+      ? "Loading LUNA Channel EQ"
       : "Filters";
   $("settings").textContent = eq
     ? "EQ   " +
@@ -427,11 +427,11 @@ async function sendToLuna(client, s) {
     await ctl("slot_1_power").real.set(true);
   }
   const prefix = channel ? "eq_" : "";
-  const { hz, gain, q } = qiSettings(s);
+  const { hz, gain, q } = eqSettings(s);
   for (let b = 1; b <= 8; b++)
     await ctl(prefix + "b" + b + "_on").real.set(b === 4);
   for (const [key, value] of Object.entries({ type: 0, freq: hz, gain, q }))
     await ctl(prefix + "b4_" + key).real.set(value);
   await eq.setBypassed(false);
-  return channel ? "LUNA Channel · Equalizer" : "Qi EQ";
+  return channel ? "LUNA Channel · Equalizer" : "LUNA Channel EQ";
 }
