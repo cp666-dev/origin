@@ -2,7 +2,7 @@
   "package_name": "Origin",
   "id": "com.cp.origin",
   "title": "Origin",
-  "version": "0.11.1",
+  "version": "0.11.2",
   "manufacturer": "CP",
   "description": "Turn a sample into playable one-shots, WAV kits and eight-bar arrangements.",
   "categories": ["Create", "MIDI"],

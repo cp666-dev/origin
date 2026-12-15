@@ -1,8 +1,14 @@
-# Origin 0.11.0
+# Origin
+
+Turn any recording into a drum kit. Drop in a voice note, a field recording or a loop, and Origin cuts a kick, a snare, an 808 and one wildcard out of it, then shapes each into a playable one-shot. Ask for more in plain words, like "dark brass D4 850 ms" or "gritty 808 in F1, 2s", and arrange the lot into an eight-bar loop.
+
+- **Hear every step.** Follow each sound from the raw cut through trim, speed, bend, tone and finish, and compare any insert with what went into it.
+- **Real LUNA processing.** On the web, every sound is printed through LUNA's own engine, with the LUNA Channel EQ and a second insert picked to suit it.
+- **Take it into LUNA.** Export WAVs, stems and MIDI, or send a finished sound to a new LUNA session with the EQ left editable.
+- **Share it.** Record a vertical video of the arrangement, ready for socials.
+- **Stays on your machine.** Your recording is analysed and processed locally, never uploaded.
 
 ## Sample Lab
-
-For a local preview run `python3 preview.py 8842`. Open http://127.0.0.1:8842/ in Chrome. When working from source, pass an existing LUNA web runtime directory as a second argument, e.g. `python3 preview.py 8842 /path/to/__engine`. The server sets isolation headers for the web engine.
 
 In an isolated browser, a private LUNA WASM session renders the LUNA Channel EQ and a second insert chosen by sound type, energy in the last quarter, high-frequency content and peak-to-RMS ratio. Available inserts include Gate, LUNA Channel, Precision De-Esser, Precision Enhancer Hz and kHz, Precision EQ Compressor, Precision Maximizer and LUNA Channel Reverb. Each bounce is peak-normalised and trimmed to the one-shot length. Only successful passes appear in Finish. Select an insert and press Hear input to compare.
 
@@ -23,6 +29,10 @@ Trim sets the start. Speed changes playback in steps of at most eight semitones.
 Save steps includes intermediate WAVs and Source.json with zero-based frame ranges and processing settings. Run python3 Trace/verify.py in the unpacked folder to check the speed and bend samples against the trimmed source and the recorded read coordinates. This check ends before Tone.
 
 The header opens a Spark overview before import. The arrangement offers a mix tip and an optional Spark Monthly partner link. LUNA plug-in authorisations are a proxy only. Web users can suppress the link locally. The Impact partner is inherited from the reference apps and requires production confirmation. Run `node signal-check.cjs` for mock host checks and a three-source listening comparison.
+
+## For developers
+
+For a local preview run `python3 preview.py 8842`. Open http://127.0.0.1:8842/ in Chrome. When working from source, pass an existing LUNA web runtime directory as a second argument, e.g. `python3 preview.py 8842 /path/to/__engine`. The server sets isolation headers for the web engine.
 
 Run `npm ci && npm test` in this directory with Chrome installed. Run `node lab-check.cjs file:///path/to/Origin.html` for a bundled-file test.
 
